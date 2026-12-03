@@ -20,10 +20,10 @@
 
 ## 1. Overview
 
-`docker-filebrowser` provides a clean, parameterized, and production-safe **Docker Compose** deployment for [File Browser](https://github.com/filebrowser/filebrowser) (`v2.63.23`), designed for rapid provisioning without fragile defaults.
+`docker-filebrowser` provides a clean, parameterized, and production-safe **Docker Compose** deployment for [File Browser](https://github.com/filebrowser/filebrowser), designed for rapid provisioning without fragile defaults. It runs on **whichever version you choose** via `FB_IMAGE_TAG` (defaulting to `v2.63.23`).
 
 ### Key Design Safeguards
-- **Pinned Image Version (Zero `:latest`):** Uses `FB_IMAGE_TAG=v2.63.23` to prevent unexpected breaking changes on container recreation.
+- **Configurable Pinned Image Version (Zero `:latest`):** Defaults to `FB_IMAGE_TAG=v2.63.23`, and you can set any `filebrowser/filebrowser` tag you want in `.env` without editing `docker-compose.yml`, preventing unexpected breaking changes on container recreation.
 - **No Environment Variable Collisions:** Compose does **not** pass `.env` blindly via `env_file`. Host port mapping (`FB_PORT`) is isolated from File Browser's internal port (`80`), preventing port mismatch lockouts.
 - **Directory-Mounted Database (`./database:/database`):** Mounts a host directory instead of a single `.db` file so Docker never creates an empty directory named `filebrowser.db/` on first boot.
 - **Safe Bind Default (`127.0.0.1`):** Publishes to loopback (`FB_BIND_IP=127.0.0.1`) by default so the service is not exposed publicly unless explicitly configured or fronted by a reverse proxy.
@@ -59,7 +59,7 @@ All configuration is centralized in [`.env.example`](.env.example) with safe def
 
 | Variable | Default (`.env.example`) | Description |
 | :--- | :--- | :--- |
-| `FB_IMAGE_TAG` | `v2.63.23` | Pinned `filebrowser/filebrowser` Docker image tag |
+| `FB_IMAGE_TAG` | `v2.63.23` | `filebrowser/filebrowser` Docker image tag (defaults to `v2.63.23`; set any version you want) |
 | `CONTAINER_NAME` | `filebrowser` | Docker container name |
 | `RESTART_POLICY` | `unless-stopped` | Container restart policy |
 | `TZ` | `UTC` | Container timezone for logs and file timestamps |
