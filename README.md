@@ -10,10 +10,9 @@
 [![Security](https://img.shields.io/badge/Security-Loopback%20Default%20%7C%20Non--Root-10b981?style=for-the-badge)](SECURITY.md)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg?style=for-the-badge)](LICENSE)
 
-> **«Despliegue simple por diseño, sin fragilidad operativa»**  
-> *(“Simple deployment by design, without operational fragility”)*
+> **«Simple deployment by design, without operational fragility»**
 >
-> 📖 **[Manual de Operación y Despliegue Paso a Paso](docs/MANUAL_DE_USO.md)** · 🔒 **[Política de Seguridad](SECURITY.md)**
+> 📖 **[Step-by-Step Operations Manual (ES)](docs/MANUAL_DE_USO.md)** · 🔒 **[Security Policy](SECURITY.md)**
 
 </div>
 
@@ -39,7 +38,7 @@
 cp .env.example .env
 
 # 2. Create host directories with matching ownership
-mkdir -p archivos database
+mkdir -p files database
 
 # 3. Start the service (defaults to 127.0.0.1:8080 when FB_PORT is empty)
 docker compose up -d
@@ -66,7 +65,7 @@ All configuration is centralized in [`.env.example`](.env.example) with safe def
 | `TZ` | `UTC` | Container timezone for logs and file timestamps |
 | `FB_BIND_IP` | `127.0.0.1` | Host interface to bind (`127.0.0.1` for reverse proxy, `0.0.0.0` for LAN/direct) |
 | `FB_PORT` | *(empty → `8080`)* | Host port mapped to container port `80` |
-| `FB_FILES_DIR` | `./archivos` | Host directory mounted to `/srv` |
+| `FB_FILES_DIR` | `./files` | Host directory mounted to `/srv` |
 | `FB_DB_DIR` | `./database` | Host directory mounted to `/database` (stores `filebrowser.db`) |
 | `PUID` / `PGID` | `1000` / `1000` | Host UID/GID used to run the container process |
 | `FB_BASE_URL` | *(empty)* | Optional subpath prefix behind a reverse proxy (e.g. `/files`, mapped to `FB_BASEURL`) |

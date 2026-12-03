@@ -54,10 +54,10 @@ cp .env.example .env
 Crea los directorios antes de levantar el contenedor para evitar que Docker los cree como `root`:
 
 ```bash
-mkdir -p archivos database
+mkdir -p files database
 ```
 
-Si `PUID` y `PGID` corresponden a tu usuario actual (por defecto `1000:1000`), el contenedor podrá leer y escribir en `./archivos` y crear `./database/filebrowser.db` sin errores de permisos.
+Si `PUID` y `PGID` corresponden a tu usuario actual (por defecto `1000:1000`), el contenedor podrá leer y escribir en `./files` y crear `./database/filebrowser.db` sin errores de permisos.
 
 ---
 
@@ -108,6 +108,6 @@ Si deseas servir File Browser bajo una subruta (por ejemplo `https://tu-dominio.
 
 | Síntoma | Causa probable | Solución |
 | :--- | :--- | :--- |
-| Error `permission denied` en `/srv` o `/database` | Carpetas creadas como `root` o `PUID`/`PGID` incorrectos | Ejecuta `chown -R $(id -u):$(id -g) archivos database` y valida `PUID`/`PGID` en `.env` |
+| Error `permission denied` en `/srv` o `/database` | Carpetas creadas como `root` o `PUID`/`PGID` incorrectos | Ejecuta `chown -R $(id -u):$(id -g) files database` y valida `PUID`/`PGID` en `.env` |
 | No responde en el navegador desde otra máquina | `FB_BIND_IP=127.0.0.1` | Configura un reverse proxy local o cambia `FB_BIND_IP=0.0.0.0` si es red interna |
 | Error al abrir `filebrowser.db` | Se montó un archivo inexistente en versiones previas | Asegúrate de usar `FB_DB_DIR=./database` (directorio) y elimina cualquier carpeta llamada `filebrowser.db` |
