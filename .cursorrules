@@ -1,0 +1,2 @@
+# .cursorrules — Docker-Filebrowser
+Read and follow `CLAUDE.md` in the repository root for all architectural, port-isolation, database-mount, 1:1 `.env.example` parity, security, and attribution rules (`v1.0.0`, Apache-2.0).

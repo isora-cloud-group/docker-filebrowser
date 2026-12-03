@@ -1,0 +1,27 @@
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:${FB_IMAGE_TAG:-v2.63.23}
+    container_name: ${CONTAINER_NAME:-filebrowser}
+    user: "${PUID:-1000}:${PGID:-1000}"
+    restart: ${RESTART_POLICY:-unless-stopped}
+    ports:
+      - "${FB_BIND_IP:-127.0.0.1}:${FB_PORT:-8080}:80"
+    volumes:
+      - ${FB_FILES_DIR:-./archivos}:/srv
+      - ${FB_DB_DIR:-./database}:/database
+    environment:
+      TZ: ${TZ:-UTC}
+      FB_DATABASE: /database/filebrowser.db
+      FB_BASEURL: ${FB_BASE_URL:-}
+      FB_NOAUTH: ${FB_NOAUTH:-false}
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: ${LOG_MAX_SIZE:-10m}
+        max-file: ${LOG_MAX_FILE:-3}

@@ -1,0 +1,7 @@
+# Variables de entorno locales
+.env
+
+# Datos y base de datos persistentes
+archivos/
+database/
+*.db
