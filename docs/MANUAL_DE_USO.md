@@ -4,6 +4,9 @@
 > **«Despliegue simple por diseño, sin fragilidad operativa»**
 >
 > *Guía práctica para desplegar, configurar y operar `docker-filebrowser` de forma segura y sin errores comunes de Docker.*
+>
+> > [!WARNING]
+> > **Aviso de Fin de Soporte y Responsabilidad:** El proyecto oficial `filebrowser/filebrowser` (`v2.63.23`) fue **archivado el `2026-09-01`** y ya **no recibe soporte ni parches de seguridad**. Su uso recomendado es únicamente en **red interna, VPN/túnel o detrás de un reverse proxy autenticado** (`FB_BIND_IP=127.0.0.1`). Este repositorio se entrega **"TAL CUAL" (AS IS)** bajo licencia Apache-2.0; **Isora Cloud Group** y los mantenedores **no se hacen responsables** por la seguridad ni por incidentes derivados del uso de File Browser.
 
 **Componente:** Servicio Contenerizado File Browser  
 **Versión:** 1.0.0  
@@ -56,6 +59,8 @@ Crea los directorios antes de levantar el contenedor para evitar que Docker los 
 ```bash
 mkdir -p files database
 ```
+
+*(Si montas una ruta del sistema como `/opt/filebrowser/...`, créala con `sudo mkdir -p /opt/filebrowser/files /opt/filebrowser/database && sudo chown -R $(id -u):$(id -g) /opt/filebrowser`).*
 
 Si `PUID` y `PGID` corresponden a tu usuario actual (por defecto `1000:1000`), el contenedor podrá leer y escribir en `./files` y crear `./database/filebrowser.db` sin errores de permisos.
 

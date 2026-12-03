@@ -48,8 +48,10 @@ docker compose ps
 ```
 
 > [!WARNING]
-> **Security Notice (`FB_NOAUTH` & `FB_BIND_IP`):**  
-> Never combine `FB_NOAUTH=true` with `FB_BIND_IP=0.0.0.0` on an untrusted or public network. Keep `FB_BIND_IP=127.0.0.1` behind an authenticated reverse proxy, or leave `FB_NOAUTH=false` when exposing access.
+> **Security & Upstream Support Notice (`FB_NOAUTH`, `FB_BIND_IP` & End-of-Life):**  
+> - **Upstream Status:** Official `filebrowser/filebrowser` (`v2.63.23`) was **archived on 2026-09-01** and no longer receives maintenance or security patches.  
+> - **Recommended Usage:** Use this deployment **strictly on internal/private networks, behind a VPN/tunnel, or fronted by an authenticated reverse proxy** with `FB_BIND_IP=127.0.0.1`. Never expose it directly to the public internet (`0.0.0.0`), and never combine `FB_NOAUTH=true` with `FB_BIND_IP=0.0.0.0`.  
+> - **Disclaimer of Liability:** Provided **"AS IS"** under Apache-2.0. **Isora Cloud Group** and the project maintainers assume **no responsibility or liability** for security vulnerabilities, incidents, or damages arising from the use of upstream File Browser.
 
 ---
 
